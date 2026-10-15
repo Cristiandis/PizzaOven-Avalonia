@@ -48,6 +48,10 @@
     <None Update="GMLOADER-linux\**">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+	<None Update="Dependencies\AcoustIDFFmpeg\**">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
     <None Update="Downgrades\**">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

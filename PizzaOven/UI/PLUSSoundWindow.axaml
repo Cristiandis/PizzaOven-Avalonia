@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="500"
+        x:Class="PizzaOven.UI.PLUSSoundWindow"
+        Background="{DynamicResource PrimaryBrush}"
+        Title="Sound Editor"
+        WindowStartupLocation="CenterScreen"
+        Width="800"
+        Height="500"
+        MinWidth="800"
+        MaxWidth="800"
+        MinHeight="500"
+        MaxHeight="500"
+        CanResize="False">
+
+    <Grid Margin="10" RowDefinitions="*,Auto,Auto,Auto">
+        <Border Grid.Row="0"
+                Background="{DynamicResource InnerBrush}"
+                BorderBrush="{DynamicResource SecondaryBrush}"
+                BorderThickness="1"
+                Margin="0,0,0,10">
+            <Canvas Name="WaveformCanvas"
+                    Background="{DynamicResource InnerBrush}"
+                    ClipToBounds="True">
+                <Polygon Name="Waveform"
+                         Fill="{DynamicResource TextBrush}"
+                         IsHitTestVisible="False"/>
+                <Rectangle Name="LoopArea"
+                           Fill="#553399FF"
+                           Cursor="SizeAll"/>
+                <Rectangle Name="LoopStartHandle"
+                           Width="4"
+                           Fill="#993399FF"
+                           Cursor="SizeWestEast"/>
+                <Rectangle Name="LoopEndHandle"
+                           Width="4"
+                           Fill="#993399FF"
+                           Cursor="SizeWestEast"/>
+            </Canvas>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10"
+              ColumnDefinitions="Auto,*">
+            <TextBlock Text="Loop Start"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"
+                       Margin="0,0,10,0"/>
+            <TextBox Name="LoopStartText"
+                     Grid.Column="1"
+                     Text="00.00.00"
+                     Width="100"
+                     Height="26"
+                     HorizontalAlignment="Left"
+                     HorizontalContentAlignment="Center"
+                     VerticalContentAlignment="Center"
+                     Background="{DynamicResource PrimaryBrush}"
+                     Foreground="{DynamicResource TextBrush}"
+                     BorderBrush="{DynamicResource SecondaryBrush}"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10"
+              ColumnDefinitions="Auto,*">
+            <TextBlock Text="Loop End"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"
+                       Margin="0,0,10,0"/>
+            <TextBox Name="LoopEndText"
+                     Grid.Column="1"
+                     Text="00.00.00"
+                     Width="100"
+                     Height="26"
+                     HorizontalAlignment="Left"
+                     HorizontalContentAlignment="Center"
+                     VerticalContentAlignment="Center"
+                     Background="{DynamicResource PrimaryBrush}"
+                     Foreground="{DynamicResource TextBrush}"
+                     BorderBrush="{DynamicResource SecondaryBrush}"/>
+        </Grid>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="0">
+            <Button Name="CancelButton"
+                    Content="Cancel"
+                    Width="90"
+                    Height="30"
+                    Margin="0,0,6,0"
+                    Click="CancelButton_Click"/>
+            <Button Name="ConfirmButton"
+                    Content="Confirm"
+                    Width="90"
+                    Height="30"
+                    Click="ConfirmButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

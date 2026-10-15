@@ -18,7 +18,7 @@ public static class PLUSMUSIC
     private static MiniAudioEngine? _engine;
     private static AudioPlaybackDevice? _outputDevice;
     private static SoundPlayer? _bgmPlayer;
-    private static FileStream? _loopStream;
+    private static MemoryStream? _loopStream;
     private static FileSystemWatcher? _bgMusicWatcher;
 
     public static bool UnfocusedMuteEnabled = true;
@@ -62,8 +62,8 @@ public static class PLUSMUSIC
             if (File.Exists(startFile))
             {
                 var tcs = new TaskCompletionSource<bool>();
-                using var fs = new FileStream(startFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                var provider = new StreamDataProvider(_engine!, fs);
+                using var startStream = new MemoryStream(await File.ReadAllBytesAsync(startFile), writable: false);
+                var provider = new StreamDataProvider(_engine!, startStream);
 
                 _bgmPlayer = new SoundPlayer(_engine!, _outputDevice!.Format, provider) { Volume = GetTargetVolume() };
                 _bgmPlayer.PlaybackEnded += (s, e) => tcs.TrySetResult(true);
@@ -81,7 +81,7 @@ public static class PLUSMUSIC
 
             if (File.Exists(loopFile))
             {
-                _loopStream = new FileStream(loopFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                _loopStream = new MemoryStream(await File.ReadAllBytesAsync(loopFile), writable: false);
                 var provider = new StreamDataProvider(_engine!, _loopStream);
 
                 _bgmPlayer = new SoundPlayer(_engine!, _outputDevice!.Format, provider)

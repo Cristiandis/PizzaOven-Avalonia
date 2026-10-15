@@ -1344,6 +1344,43 @@ public partial class MainWindow
     {
         HandlePLUStoggle("Audio", "UnfocusedMute", true, "UnfocusedMute");
     }
+	
+	private async void AddMusic_Click(object sender, RoutedEventArgs e)
+	{
+		var dialog = new OpenFileDialog
+		{
+			Filters =
+			{
+				new FileDialogFilter
+				{
+					Name = "Audio Files",
+					Extensions = { "mp3", "wav", "ogg", "flac", "m4a", "aac" }
+				},
+				new FileDialogFilter
+				{
+					Name = "All Files",
+					Extensions = { "*" }
+				}
+			}
+		};
+
+		var result = await dialog.ShowAsync(this);
+
+		if (result == null || result.Length == 0)
+			return;
+
+		string soundPath = result[0];
+		string tempmp3 = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.mp3");
+
+		PLUSSoundWindow.ConvertToMp3(soundPath, tempmp3);
+
+		var window = new PLUSSoundWindow();
+		window.filesToDelete.Add(tempmp3);
+
+		window.Init(tempmp3, Path.Combine(Global.customassetsfolder, "Music", "Default", "BGMusic_Start.mp3"), Path.Combine(Global.customassetsfolder, "Music", "Default", "BGMusic_Loop.mp3"), 800, 500);
+
+		await window.ShowDialog(this);
+	}
 
     #endregion
 }
